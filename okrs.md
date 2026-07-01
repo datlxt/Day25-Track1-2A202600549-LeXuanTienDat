@@ -1,60 +1,45 @@
-# Day 25 - OKRs
+# Workshop 3 - OKRs cho cột NOW
 
 ## Product
 
-**RicePilot** - nen tang quan ly du lieu mua vu va dieu phoi thu mua cho hop tac xa gao va nha may.
+**StudyMate AI** - sản phẩm giúp sinh viên ôn luyện trắc nghiệm Python từ đề thật và nhận lộ trình học cá nhân hóa.
+
+## Cột NOW đang giải quyết vấn đề gì?
+
+Người học ôn trắc nghiệm Python từ đề thật nhưng chưa biết mình yếu phần nào, phải tự tách câu hỏi, tự dò đáp án và chưa có lộ trình luyện tập rõ ràng.
 
 ## Objective
 
-**Ra mat MVP RicePilot giup 5 hop tac xa pilot so hoa du lieu mua vu, cap nhat du lieu deu dan va tao co so cho quy trinh thu mua minh bach trong 1 quy.**
+**Giúp sinh viên biến đề Python thật thành lộ trình ôn tập cá nhân hóa, biết rõ phần kiến thức còn yếu và luyện tập đúng trọng tâm.**
 
 ## Key Results
 
-| KR | Metric | Target | Why it matters |
-| --- | --- | ---: | --- |
-| KR1 | So HTX pilot co du lieu ruong, nong dan va lich mua vu duoc import thanh cong | 5 HTX | Neu khong co du lieu goc, cac tinh nang forecast va thu mua khong co gia tri. |
-| KR2 | Ty le ban ghi mua vu duoc cap nhat dung han moi tuan | >= 75% | Du lieu cap nhat deu giup dashboard va du bao dang tin cay hon. |
-| KR3 | So don thu mua / yeu cau thu mua duoc ghi nhan tren he thong | >= 30 don | Chung minh san pham khong chi la dashboard ma co tac dong den workflow kinh doanh. |
+| KR | Nhóm chỉ số | Nội dung | Vì sao chọn KR này |
+| --- | --- | --- | --- |
+| KR1 | Hành vi người dùng | Ít nhất 70% người dùng mới hoàn thành luồng học đầu tiên: tải đề Python -> xem câu hỏi đã bóc -> làm bài chẩn đoán -> xem lỗ hổng kiến thức. | Đây là chỉ số cho thấy người dùng có đi qua được giá trị cốt lõi của sản phẩm hay không. Nếu nhiều người dừng ở bước upload hoặc bóc đề, sản phẩm chưa đủ dễ dùng. |
+| KR2 | Kết quả học tập | Ít nhất 60% người học cải thiện điểm trong bài kiểm tra đầu ra so với bài chẩn đoán ban đầu. | Đây là chỉ số chứng minh sản phẩm không chỉ tạo câu hỏi, mà thật sự giúp người học tiến bộ. Phù hợp với mục tiêu chính: học đúng phần yếu và cải thiện kết quả. |
+| KR3 | Chất lượng trải nghiệm | Đạt ít nhất 80% phản hồi tích cực từ người dùng sau phiên học đầu tiên về mức độ dễ hiểu của lộ trình học, bài giảng và giải thích. | Dùng để đo cảm nhận người học sau khi trải nghiệm. Nếu AI bóc được câu hỏi nhưng giải thích khó hiểu hoặc lộ trình rối, sản phẩm vẫn chưa tốt. |
+
+## OKR Summary
+
+OKR của cột NOW tập trung vào việc chứng minh người học nhận được giá trị cốt lõi: từ đề Python thật, họ biết mình yếu ở đâu và học tốt hơn sau khi luyện tập.
 
 ## Initiative Mapping
 
-| Initiative | Supports KR | Priority | Owner |
-| --- | --- | --- | --- |
-| Import danh sach ruong, nong dan va lich mua vu tu Excel | KR1 | P0 | Product + Engineering |
-| Canh bao cham cap nhat du lieu qua Zalo / email | KR2 | P0 | Engineering |
-| Dashboard du bao san luong theo vung va thoi diem thu hoach | KR2 | P1 | Product + Data |
-| Module tao va theo doi don thu mua | KR3 | P1 | Product + Engineering |
-| Bao cao tai chinh lo hang | KR3 | P2 | Finance Ops |
+| Initiative | KR liên quan | Priority |
+| --- | --- | --- |
+| Upload đề Python và bóc câu hỏi tự động | KR1 | P0 |
+| Gắn chủ đề kiến thức Python cho từng câu hỏi | KR1, KR2 | P0 |
+| Chẩn đoán điểm yếu sau bài làm | KR1, KR2 | P0 |
+| Sinh bài giảng và giải thích theo lỗ hổng | KR2, KR3 | P0 |
+| Luyện tập thích nghi và kiểm tra đầu ra | KR2 | P1 |
+| Cải thiện UX luồng học đầu tiên | KR1, KR3 | P1 |
 
-## Weekly Check-in Template
+## Measurement Plan
 
-| Week | KR1: HTX imported | KR2: On-time update rate | KR3: Procurement orders | Notes |
-| --- | ---: | ---: | ---: | --- |
-| Week 1 | 1 / 5 | 40% | 0 | Hoan thanh template import va pilot HTX dau tien. |
-| Week 2 | 3 / 5 | 60% | 5 | Bat dau canh bao du lieu cham. |
-| Week 3 | 5 / 5 | 70% | 15 | Dashboard co ban duoc dung trong hop van hanh. |
-| Week 4 | 5 / 5 | 75% | 30 | Dat muc tieu MVP, chuan bi phase Next. |
-
-## Health Metrics
-
-| Metric | Good | Watch | Bad |
-| --- | --- | --- | --- |
-| Weekly active HTX | >= 5 | 3-4 | <= 2 |
-| Import error rate | <= 10% | 10-20% | > 20% |
-| Missing field rate | <= 5% | 5-15% | > 15% |
-| Order completion rate | >= 60% | 30-59% | < 30% |
-
-## Assumptions
-
-1. Moi HTX co it nhat mot file Excel hien tai ve nong dan, dien tich va lich mua vu.
-2. Can bo HTX san sang cap nhat du lieu hang tuan neu co template don gian.
-3. Nha may co nhu cau xem san luong sap thu hoach truoc khi dat don.
-
-## Out of Scope for This Objective
-
-| Item | Reason |
-| --- | --- |
-| Thanh toan truc tuyen | Chua can cho pilot, phap ly va doi soat phuc tap. |
-| Hop dong dien tu day du | Can quy trinh phap ly rieng, nen lam sau khi co don thu mua that. |
-| AI forecast nang cao | MVP chi can forecast rule-based de kiem chung gia tri. |
+| Chỉ số | Cách đo | Tần suất |
+| --- | --- | --- |
+| Completion rate của luồng học đầu tiên | Log hành vi từ upload đến xem lỗ hổng kiến thức | Hàng tuần |
+| Improvement rate sau bài kiểm tra đầu ra | So sánh điểm diagnostic test và exit test | Hàng tuần |
+| Positive feedback sau phiên học đầu tiên | Survey ngắn sau phiên học | Hàng tuần |
 

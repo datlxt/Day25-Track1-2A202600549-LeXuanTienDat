@@ -1,64 +1,88 @@
-# Day 25 - Roadmap Now / Next / Later
+# Workshop 2 - Now / Next / Later Roadmap
 
 ## Product
 
-**RicePilot** la nen tang SaaS cho hop tac xa va nha may gao, giup gom du lieu ruong lua, theo doi mua vu, du bao san luong va phoi hop don thu mua.
+**StudyMate AI** - hệ thống giúp sinh viên biến đề trắc nghiệm Python thật thành lộ trình học cá nhân hóa.
 
-## Roadmap Principle
+## NOW
 
-Roadmap nay uu tien theo 3 tieu chi:
+### Vấn đề cần giải quyết hiện tại
 
-1. Tao du lieu goc dung va du som.
-2. Bien du lieu thanh quyet dinh van hanh.
-3. Mo rong sang giao dich va tai chinh khi quy trinh da on dinh.
+Sinh viên ôn trắc nghiệm Python từ đề thật nhưng vẫn mất nhiều thời gian tự tách câu hỏi, tự dò đáp án và không biết mình yếu phần kiến thức nào.
 
-## Now - 0 den 4 tuan
+### Đang tập trung
 
-Muc tieu: Co MVP chay duoc voi du lieu that tu 3-5 hop tac xa pilot.
+1. Hoàn thiện luồng tải đề Python và bóc câu hỏi tự động.
+2. Gắn chủ đề kiến thức Python cho từng câu hỏi.
+3. Chẩn đoán điểm yếu của người học sau khi làm bài.
+4. Sinh bài giảng ngắn và giải thích theo lỗ hổng kiến thức.
+5. Đảm bảo các guardrails cơ bản: kiểm tra câu hỏi, AI giám khảo, không lộ đáp án trước khi trả lời.
 
-| Workstream | Hang muc | Output | Success Metric |
-| --- | --- | --- | --- |
-| Data onboarding | Import Excel danh sach ruong, nong dan, dien tich, giong lua, ngay gieo sa | File import mau + man hinh upload + log loi | 90% dong du lieu import thanh cong |
-| Data quality | Canh bao cham cap nhat mua vu qua Zalo / email | Rule canh bao neu qua 7 ngay khong cap nhat | 70% can bo phan hoi trong 48 gio |
-| Core dashboard | Tong quan dien tich, san luong uoc tinh, tien do thu hoach | Dashboard cap HTX | 5 HTX dung moi tuan |
-| Admin basics | Quan ly tai khoan HTX, nha may, vai tro | Role admin / viewer / operator | Khong co loi phan quyen nghiem trong |
+### Lý do đặt ở Now
 
-## Next - 1 den 3 thang
+Đây là các tính năng cốt lõi của MVP và có RICE score cao nhất. Nếu chưa làm tốt phần này, sản phẩm chưa khác biệt rõ với việc dùng chatbot hoặc Google Form.
 
-Muc tieu: Chuyen tu quan ly du lieu sang dieu phoi thu mua va du bao.
+### Nhóm vấn đề Now
 
-| Workstream | Hang muc | Output | Success Metric |
-| --- | --- | --- | --- |
-| Forecasting | Du bao san luong theo vung va thoi diem thu hoach | Forecast view theo xa / HTX / nha may | Sai lech uoc tinh duoi 15% so voi thuc te |
-| Procurement | Tao va theo doi don thu mua | Don thu mua co trang thai: draft, sent, confirmed, completed | 30 don thu mua duoc tao trong pilot |
-| Collaboration | Ghi chu va lich su cap nhat cho tung lo / vung | Activity log | Giam 30% viec hoi lai qua chat rieng |
-| Reporting | Bao cao tu dong hang tuan cho quan ly | Weekly summary email | 80% stakeholder mo bao cao |
+1. Làm sao biến đề Python thật thành bộ câu hỏi có cấu trúc?
+2. Làm sao biết người học yếu chủ đề Python nào?
+3. Làm sao giúp người học học lại đúng phần đang yếu?
 
-## Later - 3 den 6 thang
+## NEXT
 
-Muc tieu: Mo rong sang tai chinh, tich hop va quy mo hoa.
+### Vấn đề cần giải quyết tiếp theo
 
-| Workstream | Hang muc | Output | Success Metric |
-| --- | --- | --- | --- |
-| Finance | Bao cao loi nhuan gop theo lo hang | Cost / revenue / gross margin view | 10 lo hang co du chi phi va doanh thu |
-| Integration | Tich hop can dien tu, ERP hoac Google Sheets | API / connector | Giam 50% nhap lieu lap lai |
-| Mobile | App mobile offline-first cho can bo vung | Mobile PWA | 60% cap nhat du lieu tu mobile |
-| Marketplace | Goi y match nha may voi HTX theo san luong va thoi gian | Matching recommendation | 20% don thu mua den tu goi y |
+Sau khi người học đã có lộ trình học, hệ thống cần đảm bảo họ không chỉ làm đúng ngẫu nhiên mà thật sự nắm vững kiến thức.
 
-## One-Page Roadmap Summary
+### Sẽ làm sau Now
 
-| Phase | Focus | Main Deliverables | Decision Gate |
-| --- | --- | --- | --- |
-| Now | Data foundation | Import Excel, canh bao cap nhat, dashboard co ban | Du lieu pilot day du va dung |
-| Next | Operational workflow | Forecast, don thu mua, activity log, bao cao tu dong | Co don thu mua that va nguoi dung lap lai |
-| Later | Scale and monetization | Finance, integration, mobile, marketplace | Co doanh thu va quy trinh van hanh on dinh |
+1. Hoàn thiện luyện tập thích nghi theo từng lỗ hổng.
+2. Cải thiện cơ chế kiểm tra mức độ nắm vững trước khi qua chủ đề.
+3. Sinh bù câu luyện khi kho câu hỏi bị thiếu.
+4. Mở rộng và hoàn thiện golden dataset / human-labeled dataset.
+5. Tính accuracy chính thức cho các bước bóc câu hỏi, xác định đáp án và gắn chủ đề.
+6. Cải thiện khả năng truy vết câu hỏi về đoạn gốc trong tài liệu.
 
-## Key Risks
+### Lý do đặt ở Next
 
-| Risk | Impact | Mitigation |
+Đây là nhóm tính năng có giá trị dài hạn nhưng cần nền tảng Now ổn định trước. Khi hệ thống đã bóc đề và phát hiện điểm yếu tốt, bước tiếp theo là làm cho quá trình luyện tập sâu hơn, đáng tin hơn và đo lường được tốt hơn.
+
+### Nhóm vấn đề Next
+
+1. Làm sao biết người học đã thật sự nắm vững một chủ đề?
+2. Làm sao đo chất lượng AI bằng bộ dữ liệu được con người xác nhận?
+3. Làm sao giảm rủi ro khi AI bóc đề hoặc gắn nhãn sai?
+
+## LATER
+
+### Vấn đề dài hạn
+
+Khi sản phẩm có nhiều người dùng và nhiều lớp học hơn, nhóm cần mở rộng phạm vi môn học, quản lý chi phí AI và hỗ trợ vận hành ở quy mô lớn.
+
+### Có thể làm về sau
+
+1. Mở rộng từ trắc nghiệm Python sang nhiều môn trắc nghiệm khác.
+2. Xây dựng dashboard admin quản lý người dùng, token và chi phí AI.
+3. Theo dõi số user active, số lượt upload đề, số lần gọi AI và chi phí theo tháng.
+4. Đặt hạn mức token / chi phí để kiểm soát ngân sách.
+5. Cảnh báo dùng quá mức, lỗi AI hoặc chi phí vượt ngưỡng.
+6. Phát triển dashboard cho giảng viên để xem lỗ hổng kiến thức của từng sinh viên / lớp.
+
+### Lý do đặt ở Later
+
+Các hướng này có giá trị vận hành và mở rộng lớn, nhưng chưa cần cho MVP. Nếu làm đa môn hoặc admin dashboard quá sớm, nhóm sẽ phân tán nguồn lực trước khi chứng minh được lõi sản phẩm cho môn Python.
+
+### Nhóm vấn đề Later
+
+1. Làm sao mở rộng StudyMate AI từ Python sang nhiều môn học?
+2. Làm sao admin kiểm soát chi phí AI khi số người dùng tăng?
+3. Làm sao giảng viên theo dõi tiến độ và lỗ hổng của cả lớp?
+
+## Roadmap Summary
+
+| Giai đoạn | Trọng tâm | Output chính |
 | --- | --- | --- |
-| Du lieu HTX khong dong nhat | Import loi, dashboard sai | Cung cap Excel template va validation ro rang |
-| Can bo vung cap nhat cham | Forecast kem tin cay | Canh bao tu dong + dashboard thieu du lieu |
-| Nha may chua tin forecast | Don thu mua cham | Hien confidence level va lich su du bao |
-| Scope MVP bi phinh to | Tre deadline | Khoa Now vao import, canh bao va dashboard co ban |
+| Now | Chứng minh lõi sản phẩm cho trắc nghiệm Python | Upload đề, bóc câu hỏi, gắn chủ đề, chẩn đoán điểm yếu, sinh bài học |
+| Next | Làm hệ thống học sâu hơn và đáng tin hơn | Luyện tập thích nghi, mastery gate, golden dataset, accuracy chính thức |
+| Later | Mở rộng vận hành và quy mô | Đa môn, admin dashboard, quản lý token/chi phí, dashboard giảng viên |
 

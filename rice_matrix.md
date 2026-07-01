@@ -1,82 +1,66 @@
-# Day 25 - RICE Matrix
+# Workshop 1 - RICE Matrix
 
-## Product Context
+## Product
 
-**Product:** RicePilot  
-**One-line:** Nen tang giup hop tac xa va nha may gao quan ly du lieu mua vu, du bao san luong, theo doi don hang va phoi hop thu mua trong mot noi lam viec.
+**StudyMate AI** - sản phẩm giúp sinh viên ôn luyện trắc nghiệm Python từ đề thật bằng cách tải đề lên, bóc câu hỏi tự động, chẩn đoán điểm yếu, sinh bài giảng theo lỗ hổng và luyện tập đúng trọng tâm.
 
-**Muc tieu Day 25:** Chon 5 sang kien uu tien nhat cho MVP, tinh diem RICE, sau do doi chieu bang 2x2 Value-Effort de quyet dinh lam Now / Next / Later.
+## 1. Bảng RICE cho 5 tính năng cốt lõi
 
-## RICE Scoring Rule
+| # | Tính năng | Reach / quý | Impact | Confidence | Effort | RICE Score | Giải thích |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | Upload đề Python và bóc câu hỏi tự động | 300 | 3 | 80% | 2.0 | 360 | Đây là cửa vào chính của sản phẩm. Người dùng phải upload đề thì mới có dữ liệu để học. |
+| 2 | Chẩn đoán điểm yếu theo chủ đề Python | 260 | 3 | 80% | 1.5 | 416 | Tính năng tạo khác biệt lớn: không chỉ chấm đúng/sai mà biết người học yếu phần nào. |
+| 3 | Sinh bài giảng và giải thích theo lỗ hổng | 240 | 2 | 80% | 1.0 | 384 | Tác động cao, giúp người học hiểu vì sao sai và học lại đúng phần yếu. |
+| 4 | Luyện tập thích nghi + kiểm tra mức độ nắm vững | 220 | 3 | 80% | 2.5 | 211.2 | Tính năng quan trọng dài hạn, nhưng phức tạp hơn vì cần quản lý vòng luyện, streak, mastery gate. |
+| 5 | Dashboard admin quản lý user, token và chi phí AI | 20 | 2 | 50% | 1.5 | 13.3 | Hữu ích cho vận hành và scale, nhưng người dùng trực tiếp ít, phù hợp làm sau MVP. |
 
-| Thanh phan | Cach cham |
-| --- | --- |
-| Reach | So nguoi / don vi bi tac dong trong 1 quy |
-| Impact | 3 = rat cao, 2 = cao, 1 = trung binh, 0.5 = thap |
-| Confidence | Muc do tu tin vao du lieu va gia dinh, tinh theo % |
-| Effort | So person-month can de hoan thanh |
-| RICE Score | Reach x Impact x Confidence / Effort |
+## 2. Xếp hạng ưu tiên
 
-## RICE Matrix - 5 Initiatives
+| Thứ tự | Tính năng | RICE Score |
+| ---: | --- | ---: |
+| 1 | Chẩn đoán điểm yếu theo chủ đề Python | 416 |
+| 2 | Sinh bài giảng và giải thích theo lỗ hổng | 384 |
+| 3 | Upload đề Python và bóc câu hỏi tự động | 360 |
+| 4 | Luyện tập thích nghi + kiểm tra mức độ nắm vững | 211.2 |
+| 5 | Dashboard admin quản lý user, token và chi phí AI | 13.3 |
 
-| # | Initiative | Reach / quy | Impact | Confidence | Effort | RICE Score | Ly do |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 1 | Import danh sach ruong, nong dan va lich mua vu tu Excel | 40 HTX | 3 | 85% | 1.5 | 68.0 | Giam nhap lieu thu cong, la nen tang cho tat ca tinh nang du bao va don hang. |
-| 2 | Dashboard du bao san luong theo vung va thoi diem thu hoach | 25 HTX | 3 | 75% | 2.0 | 28.1 | Tao gia tri ro cho quan ly thu mua, giup nha may chuan bi kho va hop dong som hon. |
-| 3 | Module tao va theo doi don thu mua tu nha may | 18 nha may / HTX | 2 | 70% | 1.5 | 16.8 | Bien du lieu mua vu thanh giao dich, nhung can quy trinh xac nhan va gia phu hop. |
-| 4 | Canh bao cham cap nhat du lieu mua vu qua Zalo / email | 60 can bo / dau moi | 1 | 80% | 1.0 | 48.0 | Nhe ve ky thuat, tac dong lon den chat luong du lieu va tan suat su dung san pham. |
-| 5 | Bao cao tai chinh lo hang: gia mua, chi phi, loi nhuan gop | 12 nha may | 2 | 60% | 2.5 | 5.8 | Gia tri cao nhung du lieu chi phi phuc tap, nen dua sau khi luong don hang on dinh. |
+## 3. Phân tích từng tính năng
 
-## Priority Ranking
+### Upload đề Python và bóc câu hỏi tự động
 
-| Rank | Initiative | RICE Score | Decision |
-| ---: | --- | ---: | --- |
-| 1 | Import danh sach ruong, nong dan va lich mua vu tu Excel | 68.0 | Now |
-| 2 | Canh bao cham cap nhat du lieu mua vu qua Zalo / email | 48.0 | Now |
-| 3 | Dashboard du bao san luong theo vung va thoi diem thu hoach | 28.1 | Next |
-| 4 | Module tao va theo doi don thu mua tu nha may | 16.8 | Next |
-| 5 | Bao cao tai chinh lo hang: gia mua, chi phi, loi nhuan gop | 5.8 | Later |
+Đây là tính năng nền tảng. Nếu không có upload và bóc đề, người học vẫn phải nhập câu hỏi thủ công, làm mất lợi thế chính của sản phẩm. Reach cao vì gần như mọi user đều cần dùng. Effort tương đối cao vì phải xử lý nhiều định dạng file, parse tài liệu, bóc câu hỏi, xác định đáp án và xử lý lỗi format.
 
-## 2x2 Value-Effort Matrix
+### Chẩn đoán điểm yếu theo chủ đề Python
 
-### High Value - Low Effort: Do Now
+Đây là tính năng có điểm RICE cao nhất. Lý do là nó trực tiếp giải quyết pain point: người học không biết mình yếu phần nào. Nếu hệ thống chỉ chấm đúng/sai thì chưa khác nhiều so với Google Form. Nhưng nếu biết người học yếu ở vòng lặp, hàm, kiểu dữ liệu, OOP hay xử lý lỗi thì sản phẩm có giá trị rõ hơn.
 
-| Initiative | Value | Effort | Giai thich |
-| --- | --- | --- | --- |
-| Import danh sach ruong, nong dan va lich mua vu tu Excel | High | Low | Mo khoa du lieu goc cho MVP, tiet kiem ngay thoi gian van hanh. |
-| Canh bao cham cap nhat du lieu mua vu qua Zalo / email | High | Low | Cai thien chat luong du lieu voi effort nho, phu hop sprint dau. |
+### Sinh bài giảng và giải thích theo lỗ hổng
 
-### High Value - High Effort: Plan Next
+Tính năng này có effort thấp hơn nhưng impact cao. Sau khi phát hiện gap, hệ thống cần giúp người học hiểu lại kiến thức. Đây là phần AI phát huy tốt: sinh bài giảng ngắn, giải thích câu sai và đưa ví dụ Python phù hợp.
 
-| Initiative | Value | Effort | Giai thich |
-| --- | --- | --- | --- |
-| Dashboard du bao san luong theo vung va thoi diem thu hoach | High | High | Can logic tong hop va kiem tra du lieu, nhung la loi ich chinh cua san pham. |
-| Module tao va theo doi don thu mua tu nha may | High | Medium | Can quy trinh giao dich, trang thai don hang va xac nhan hai ben. |
+### Luyện tập thích nghi + kiểm tra mức độ nắm vững
 
-### Low Value - Low Effort: Optional
+Đây là tính năng rất quan trọng nhưng effort cao hơn. Nó cần quản lý câu luyện, sinh bù câu hỏi, kiểm soát vòng luyện, mini-streak và mastery gate. Đây là phần làm sản phẩm sâu hơn chatbot, nhưng nên triển khai sau khi phần chẩn đoán và giải thích đã ổn.
 
-| Initiative | Value | Effort | Giai thich |
-| --- | --- | --- | --- |
-| Mau email bao cao tu dong hang tuan | Medium | Low | Co ich cho adoption nhung chua phai gia tri cot loi. |
+### Dashboard admin quản lý user, token và chi phí AI
 
-### Low Value - High Effort: Avoid / Later
+Tính năng này quan trọng cho vận hành thật, đặc biệt khi scale hoặc demo business. Tuy nhiên, với MVP cho người học, reach trực tiếp thấp vì chỉ admin dùng. Nên đưa vào roadmap hoặc làm bản tối giản sau: thống kê số user, số lần gọi AI, token và chi phí.
 
-| Initiative | Value | Effort | Giai thich |
-| --- | --- | --- | --- |
-| Bao cao tai chinh lo hang: gia mua, chi phi, loi nhuan gop | Medium | High | Can du lieu chi phi day du va chuan hoa ke toan, nen de sau MVP. |
+## 4. Ma trận 2x2 Value - Effort
 
-## Final Priority Decision
+**Trục ngang:** Effort thấp -> cao  
+**Trục dọc:** Value thấp -> cao
 
-**Now**
+| Nhóm | Tính năng | Lý do |
+| --- | --- | --- |
+| Quick Win - làm trước | Sinh bài giảng và giải thích theo lỗ hổng | Giá trị cao, effort vừa phải, trực tiếp làm sản phẩm khác chatbot thường. |
+| Quick Win - làm trước | Chẩn đoán điểm yếu theo chủ đề Python | Giá trị cao, tạo khác biệt chính vì giúp người học biết mình yếu phần nào. |
+| Strategic Bet - đầu tư dài hạn | Upload đề Python và bóc câu hỏi tự động | Đây là lõi sản phẩm, tạo lợi thế dài hạn, nhưng cần nhiều công sức để làm ổn định. |
+| Strategic Bet - đầu tư dài hạn | Luyện tập thích nghi + kiểm tra mức độ nắm vững | Là phần giúp sản phẩm sâu hơn, nhưng cần nền tảng chẩn đoán và giải thích ổn trước. |
+| Non-starter / Làm sau | Dashboard admin quản lý user, token và chi phí AI | Có giá trị vận hành, nhưng chưa phải ưu tiên số 1 của MVP cho người học. |
+| Non-starter / Làm sau | Mở rộng hệ thống từ trắc nghiệm Python sang nhiều môn học khác | Có giá trị dài hạn, nhưng làm quá sớm sẽ tăng độ phức tạp về dữ liệu, prompt, nhãn chủ đề và cách đánh giá. |
 
-1. Import danh sach ruong, nong dan va lich mua vu tu Excel.
-2. Canh bao cham cap nhat du lieu mua vu qua Zalo / email.
+## Kết luận ưu tiên
 
-**Next**
+Trong MVP, nhóm nên tập trung làm tốt trước một ngách cụ thể là ôn luyện trắc nghiệm Python. Luồng ưu tiên là: tải đề, bóc câu hỏi, phát hiện điểm yếu, học lại và luyện tập. Sau khi lõi sản phẩm ổn định, nhóm mới nên mở rộng sang admin dashboard hoặc nhiều môn trắc nghiệm khác.
 
-1. Dashboard du bao san luong theo vung va thoi diem thu hoach.
-2. Module tao va theo doi don thu mua tu nha may.
-
-**Later**
-
-1. Bao cao tai chinh lo hang: gia mua, chi phi, loi nhuan gop.

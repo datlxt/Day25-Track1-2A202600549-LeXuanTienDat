@@ -1,83 +1,123 @@
-# Day 25 - Dependency Map, Plan B and Critical Path
+# Workshop 4 - Dependency Map, Plan B and Critical Path
 
 ## Product
 
-**RicePilot** - SaaS cho hop tac xa va nha may gao, tap trung vao du lieu mua vu, du bao san luong va quy trinh thu mua.
+**StudyMate AI** - sản phẩm phụ thuộc vào AI để bóc câu hỏi, xác định đáp án, gắn chủ đề, sinh bài học và hỗ trợ luyện tập cá nhân hóa cho sinh viên ôn trắc nghiệm Python.
 
-## Top 3 Dependencies
+## 1. Ba external dependencies có thể ảnh hưởng dự án trong 30 ngày tới
 
-| # | Dependency | Owner | Why Critical | Current Status |
-| ---: | --- | --- | --- | --- |
-| 1 | Du lieu dau vao tu HTX: Excel danh sach ruong, nong dan, giong lua, dien tich, ngay gieo sa | HTX pilot + Product | Neu du lieu dau vao thieu hoac sai, import, dashboard va forecast deu khong dung | Chua chuan hoa |
-| 2 | Kenh thong bao Zalo / email cho can bo HTX | Engineering + Operations | Can de nhac cap nhat du lieu dung han, tranh dashboard bi cu | Co email, Zalo can xac minh API / quy trinh |
-| 3 | Quy trinh xac nhan don thu mua giua HTX va nha may | Product + Sales Ops | Anh huong den KR3 va kha nang chung minh gia tri kinh doanh | Can workshop voi 1-2 nha may |
+### Dependency 1: OpenAI API / mô hình AI
 
-## Dependency Map
+**Rủi ro**
 
-```text
-Excel data from HTX
-  -> Import validation
-  -> Clean season database
-  -> Basic dashboard
-  -> Forecast by area and harvest time
-  -> Procurement planning
-  -> Purchase order workflow
+StudyMate AI phụ thuộc vào mô hình AI để bóc câu hỏi, xác định đáp án, gắn chủ đề, sinh bài giảng, sinh câu luyện và giải thích. Nếu API lỗi, bị giới hạn tốc độ, tăng chi phí hoặc chất lượng phản hồi giảm, luồng học chính có thể bị ảnh hưởng.
 
-Notification channel
-  -> Reminder rules
-  -> On-time data updates
-  -> Reliable dashboard
-  -> Higher trust in forecast
+**Worst-case scenario**
 
-Procurement process
-  -> Order statuses
-  -> Confirmation rules
-  -> Order tracking
-  -> Revenue / gross margin reports
-```
+Người học upload đề nhưng hệ thống không bóc được câu hỏi hoặc không sinh được bài luyện do API lỗi, timeout hoặc quá hạn mức.
 
-## Plan B
+**Plan B**
 
-| Dependency | Main Plan | Plan B | Trigger |
-| --- | --- | --- | --- |
-| HTX data not standardized | Dung Excel template chuan va import validator | Product team lam data cleaning ban dau cho 3 HTX dau tien, sau do tao rules tu loi lap lai | Import error rate > 20% trong Week 1 |
-| Zalo integration delayed | Gui canh bao qua Zalo Official Account hoac API | Dung email + Google Sheet task list + manual reminder trong 2 tuan | Khong co Zalo approval truoc cuoi Week 1 |
-| Procurement process unclear | Workshop voi nha may va HTX de chot trang thai don hang | Lam version toi gian: request, confirmed, completed; cac buoc khac ghi note thu cong | Qua Week 2 van chua chot quy trinh |
+1. Cache kết quả đã sinh để giảm số lần gọi AI.
+2. Giới hạn số lần gọi AI theo user / ngày.
+3. Cho phép người dùng chỉnh tay câu hỏi / đáp án nếu AI bóc chưa tốt.
+4. Chuẩn bị khả năng đổi model rẻ hơn hoặc model dự phòng cho các tác vụ ít quan trọng.
+5. Nếu AI lỗi, hệ thống trả thông báo rõ ràng và cho phép thử lại sau.
+
+**Cost của Plan B**
+
+Thời gian: khoảng 5-7 ngày để làm bản tối thiểu gồm cache, quota đơn giản và fallback lỗi rõ ràng.  
+Chi phí: tăng nhẹ công phát triển; chi phí AI giảm nếu cache hoạt động tốt.
+
+### Dependency 2: Chất lượng file đề đầu vào
+
+**Rủi ro**
+
+Hệ thống phụ thuộc vào đề / tài liệu do người dùng tải lên. Nếu file bị scan mờ, thiếu text, định dạng xấu, thiếu lựa chọn hoặc đáp án không rõ ràng, AI có thể bóc sai câu hỏi hoặc mất nội dung lựa chọn.
+
+**Worst-case scenario**
+
+Người học upload đề nhưng hệ thống bóc thiếu câu, mất đáp án / lựa chọn hoặc tạo ra dữ liệu không đủ tin cậy để luyện tập.
+
+**Plan B**
+
+1. Kiểm tra chất lượng file trước khi xử lý.
+2. Cảnh báo nếu PDF có quá ít text hoặc có khả năng là file scan.
+3. Cho phép người dùng xem lại, thêm, sửa, xóa câu hỏi trước khi luyện tập.
+4. Đánh dấu câu thiếu lựa chọn hoặc đáp án là "cần review".
+5. Không đưa câu chưa đạt validate vào luồng luyện chính.
+
+**Cost của Plan B**
+
+Thời gian: khoảng 3-5 ngày để hoàn thiện cảnh báo chất lượng file và luồng review câu hỏi.  
+Chi phí: chủ yếu là công frontend / backend; không làm tăng nhiều chi phí AI.
+
+### Dependency 3: Dữ liệu đánh giá / golden dataset
+
+**Rủi ro**
+
+Để chứng minh AI hoạt động chính xác, dự án cần bộ dữ liệu chuẩn được con người xác nhận. Nếu không có golden dataset đủ tốt, các số liệu accuracy có thể bị xem là chưa đủ tin cậy.
+
+**Worst-case scenario**
+
+Ban giám khảo hoặc người dùng hỏi "AI đúng bao nhiêu phần trăm?" nhưng nhóm chỉ có số đo trên vài đề nhỏ, chưa có dữ liệu review tay đủ chắc.
+
+**Plan B**
+
+1. Dùng candidate golden dataset hiện có gồm 4 đề Python thật, 120 câu.
+2. Chỉ đưa 105 câu đủ điều kiện vào eval.
+3. Loại hoặc review lại 15 câu thiếu / mất nội dung lựa chọn.
+4. Cho 1-2 thành viên review tay đáp án và nhãn chủ đề.
+5. Tính lại accuracy chính thức trên tập đã review.
+
+**Cost của Plan B**
+
+Thời gian: khoảng 1-2 ngày để review tay 105 câu và tính metric.  
+Chi phí: gần như không tốn chi phí AI, chủ yếu là thời gian review của nhóm.
+
+## 2. Critical Path cho cột NOW
+
+### Các task chính
+
+1. Hoàn thiện luồng tải đề Python và parse tài liệu.
+2. Bóc câu hỏi trắc nghiệm từ đề thật.
+3. Xác định đáp án và gắn chủ đề kiến thức Python.
+4. Cho người dùng review / chỉnh sửa câu hỏi trước khi luyện tập.
+5. Làm bài chẩn đoán để phát hiện điểm yếu.
+6. Sinh bài giảng, giải thích và câu luyện theo lỗ hổng.
+7. Kiểm tra mức độ nắm vững và bài kiểm tra đầu ra.
+8. Đo evaluation metrics, guardrails, cost và golden dataset.
+
+### Dependency giữa các task
+
+| Dependency | Giải thích |
+| --- | --- |
+| Task 1 chặn Task 2 | Vì phải parse được tài liệu thì mới bóc được câu hỏi. |
+| Task 2 chặn Task 3 và Task 4 | Vì phải có câu hỏi thì mới xác định đáp án, gắn chủ đề và cho người dùng review. |
+| Task 3 chặn Task 5 | Vì phải có đáp án và chủ đề thì mới chẩn đoán đúng điểm yếu. |
+| Task 5 chặn Task 6 | Vì phải biết người học yếu phần nào thì mới sinh bài giảng / câu luyện theo lỗ hổng. |
+| Task 6 chặn Task 7 | Vì người học cần luyện tập trước khi kiểm tra mức độ nắm vững. |
+| Task 1-7 chặn Task 8 | Vì chỉ khi luồng sản phẩm chạy được thì mới đo evaluation, guardrails, cost và golden dataset có ý nghĩa. |
 
 ## Critical Path
 
-| Step | Task | Depends On | Duration | Output |
-| ---: | --- | --- | ---: | --- |
-| 1 | Chot Excel template va truong du lieu bat buoc | HTX data sample | 2 days | Data template v1 |
-| 2 | Xay import validator va man hinh upload | Step 1 | 4 days | Import flow |
-| 3 | Import du lieu 5 HTX pilot | Step 2 | 3 days | Clean season database |
-| 4 | Tao dashboard co ban theo HTX / vung / mua vu | Step 3 | 4 days | MVP dashboard |
-| 5 | Cau hinh canh bao cham cap nhat | Step 3 | 3 days | Reminder rules |
-| 6 | Thu thap feedback tu HTX va nha may | Step 4, Step 5 | 3 days | Backlog Next |
-| 7 | Thiet ke workflow don thu mua toi gian | Step 6 | 4 days | Procurement spec |
+```text
+Tải đề và parse tài liệu
+  -> Bóc câu hỏi
+  -> Xác định đáp án và gắn chủ đề
+  -> Chẩn đoán điểm yếu
+  -> Sinh bài học / câu luyện
+  -> Kiểm tra mức độ nắm vững
+  -> Đo đánh giá
+```
 
-## Critical Path Summary
+Đây là chuỗi dài nhất và quan trọng nhất. Nếu một bước trong chuỗi này lỗi, người học sẽ không đi được từ đề Python thật đến lộ trình luyện tập cá nhân hóa.
 
-**Critical path:** Data template -> Import validator -> Pilot data import -> Basic dashboard -> Reminder rules -> Feedback -> Procurement workflow.
+## Summary Table
 
-Tong thoi gian toi thieu cho MVP Day25-ready: **23 ngay lam viec** neu khong co blocker lon.
-
-## Blockers and Mitigation
-
-| Blocker | Impact | Mitigation |
-| --- | --- | --- |
-| HTX gui file thieu truong bat buoc | Cham import, sai dashboard | Danh dau required fields, tra loi bang file loi co cot ly do |
-| Du lieu ngay gieo sa / thu hoach khong nhat quan | Forecast sai | Chuan hoa date format, cho phep empty nhung danh dau confidence thap |
-| Can bo khong doc email | Cap nhat cham | Dung song song Zalo / phone reminder trong pilot |
-| Nha may yeu cau nhieu trang thai don hang | Scope tang | Khoa MVP vao 3 trang thai toi thieu va dua yeu cau khac vao Later |
-
-## RACI
-
-| Work item | Responsible | Accountable | Consulted | Informed |
-| --- | --- | --- | --- | --- |
-| Excel template | Product | Product Lead | HTX pilot | Engineering |
-| Import flow | Engineering | Tech Lead | Product | HTX pilot |
-| Dashboard | Engineering | Product Lead | HTX + nha may | Sales Ops |
-| Reminder rules | Engineering | Ops Lead | HTX pilot | Product |
-| Procurement workflow | Product | Product Lead | Nha may + HTX | Engineering |
+| Dependency | Worst-case | Plan B | Cost |
+| --- | --- | --- | --- |
+| OpenAI API / mô hình AI | Không bóc được câu hỏi hoặc không sinh được bài luyện | Cache, quota, fallback model, thông báo lỗi rõ ràng, cho thử lại | 5-7 ngày |
+| Chất lượng file đề đầu vào | Bóc thiếu câu, mất đáp án / lựa chọn | File quality check, review flow, validate trước khi luyện | 3-5 ngày |
+| Golden dataset | Không chứng minh được accuracy đủ tin cậy | Review tay 105 câu, loại 15 câu lỗi, tính lại metric | 1-2 ngày |
 
