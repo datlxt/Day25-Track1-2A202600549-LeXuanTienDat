@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Milestone 1 Package - StudyMate AI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #172033;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.2px;
+      line-height: 1.48;
+      background: #ffffff;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: #111827;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 22px;
+      margin-bottom: 9px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid #c8d2e1;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin: 0 0 8px;
+    }
+
+    ul, ol {
+      margin: 6px 0 10px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 9px 0 13px;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #d6deea;
+      padding: 7px 8px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef4fb;
+      color: #0f2748;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .cover {
+      min-height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      page-break-after: always;
+      border-left: 8px solid #2563eb;
+      padding-left: 24px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+
+    .meta {
+      width: 78%;
+      margin-top: 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 5px 9px;
+      border-radius: 4px;
+      background: #eaf2ff;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .2px;
+      text-transform: uppercase;
+    }
+
+    .page {
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    .callout {
+      margin: 10px 0 14px;
+      padding: 10px 12px;
+      border-left: 4px solid #2563eb;
+      background: #f5f8fc;
+    }
+
+    .small {
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .box {
+      border: 1px solid #d6deea;
+      padding: 10px 12px;
+      background: #fbfdff;
+      min-height: 92px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 10.5px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 7px;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="tag">Milestone 1 Package</div>
+    <h1>StudyMate AI</h1>
+    <p class="subtitle">Bộ hồ sơ gộp Day 16-20 cho sản phẩm ôn luyện trắc nghiệm Python cá nhân hóa.</p>
+    <p>StudyMate AI giúp sinh viên biến đề Python thật thành lộ trình ôn tập cá nhân hóa: tải đề lên, bóc câu hỏi, xác định đáp án, gắn chủ đề, chẩn đoán điểm yếu, sinh bài học và luyện tập đúng trọng tâm.</p>
+    <table class="meta">
+      <tr><th>Thành phần</th><th>Nội dung chính</th></tr>
+      <tr><td>Market Analysis + PRD</td><td>Khách hàng, pain point, khoảng trống thị trường, giải pháp và phạm vi MVP.</td></tr>
+      <tr><td>Pitch Memo</td><td>Câu chuyện sản phẩm, khác biệt, demo flow, guardrails, cost và roadmap.</td></tr>
+      <tr><td>Roadmap + OKRs</td><td>Now / Next / Later và OKR cho cột Now.</td></tr>
+      <tr><td>Dependency Map</td><td>External dependencies, Plan B, cost và Critical Path.</td></tr>
+    </table>
+    <p class="footer-note">Prepared for LMS submission - Day 25 workspace.</p>
+  </section>
+
+  <section class="page">
+    <h2>1. Market Analysis + PRD</h2>
+    <p>Trọng tâm hiện tại của StudyMate AI là ôn luyện trắc nghiệm Python cho sinh viên. Người học thường có đề cũ ở dạng PDF, DOCX hoặc file rời rạc nhưng phải tự tách câu hỏi, tự dò đáp án và không biết mình yếu phần kiến thức nào.</p>
+    <div class="callout">
+      <strong>Pain point chính:</strong> sinh viên có đề thật nhưng thiếu công cụ biến đề đó thành lộ trình học rõ ràng, có chẩn đoán điểm yếu và luyện tập đúng trọng tâm.
+    </div>
+    <h3>Khách hàng mục tiêu</h3>
+    <ul>
+      <li>Sinh viên đang ôn thi trắc nghiệm Python.</li>
+      <li>Nhóm học hoặc lớp học cần luyện tập từ đề thật.</li>
+      <li>Giảng viên hoặc trợ giảng muốn nhìn thấy lỗ hổng kiến thức phổ biến của sinh viên.</li>
+    </ul>
+    <h3>Giải pháp</h3>
+    <p>StudyMate AI cho phép người học tải đề Python lên, tự động bóc câu hỏi, xác định đáp án, gắn chủ đề kiến thức và tạo lộ trình luyện tập cá nhân hóa. Sản phẩm không chỉ chấm đúng/sai mà còn giúp người học biết mình yếu ở vòng lặp, hàm, kiểu dữ liệu, OOP, xử lý lỗi hoặc các chủ đề Python khác.</p>
+    <h3>Phạm vi MVP</h3>
+    <table>
+      <tr><th>Luồng</th><th>Mô tả</th><th>Giá trị</th></tr>
+      <tr><td>Upload đề</td><td>Tải file đề Python và parse tài liệu.</td><td>Giảm thao tác nhập câu hỏi thủ công.</td></tr>
+      <tr><td>Bóc câu hỏi</td><td>Tách câu hỏi, lựa chọn, đáp án và đoạn gốc.</td><td>Tạo dữ liệu học có cấu trúc.</td></tr>
+      <tr><td>Chẩn đoán</td><td>Gắn chủ đề và phát hiện điểm yếu sau bài làm.</td><td>Cho người học biết cần học lại phần nào.</td></tr>
+      <tr><td>Học lại</td><td>Sinh bài giảng ngắn, giải thích và câu luyện theo lỗ hổng.</td><td>Biến kết quả chẩn đoán thành hành động học tập.</td></tr>
+    </table>
+  </section>
+
+  <section class="page">
+    <h2>2. Investor Pitch Memo</h2>
+    <p>StudyMate AI giải quyết một vấn đề rất cụ thể: sinh viên có đề Python thật nhưng chưa có cách nhanh để biến đề đó thành hệ thống luyện tập cá nhân hóa. Các công cụ hiện có như chatbot hoặc form trắc nghiệm thường yêu cầu người học tự nhập dữ liệu, tự kiểm tra và không có chẩn đoán theo chủ đề.</p>
+    <h3>Demo flow</h3>
+    <ol>
+      <li>Người học tải đề Python lên hệ thống.</li>
+      <li>AI parse tài liệu và bóc câu hỏi trắc nghiệm.</li>
+      <li>Hệ thống xác định đáp án, gắn chủ đề kiến thức và cho người học review.</li>
+      <li>Người học làm bài chẩn đoán.</li>
+      <li>StudyMate AI phát hiện lỗ hổng kiến thức.</li>
+      <li>AI sinh bài giảng ngắn, giải thích lỗi sai và câu luyện bổ sung.</li>
+      <li>Người học làm kiểm tra đầu ra để đo cải thiện.</li>
+    </ol>
+    <h3>Điểm khác biệt</h3>
+    <div class="two-col">
+      <div class="box">
+        <strong>Không chỉ tạo câu hỏi</strong>
+        <p>StudyMate AI chẩn đoán điểm yếu theo chủ đề Python và gợi ý học lại đúng phần còn yếu.</p>
+      </div>
+      <div class="box">
+        <strong>Không chỉ chatbot</strong>
+        <p>Sản phẩm có luồng học có cấu trúc: upload đề, bóc câu hỏi, làm bài, học lại, luyện tập và kiểm tra.</p>
+      </div>
+    </div>
+    <h3>Guardrails và cost</h3>
+    <ul>
+      <li>Kiểm tra chất lượng câu hỏi trước khi đưa vào luồng luyện chính.</li>
+      <li>Không lộ đáp án trước khi người học trả lời.</li>
+      <li>Cho phép người dùng review, thêm, sửa, xóa câu hỏi nếu AI bóc chưa tốt.</li>
+      <li>Cache kết quả AI, giới hạn số lần gọi theo user / ngày và theo dõi chi phí token.</li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <h2>3. RICE Priority</h2>
+    <table>
+      <tr><th>Tính năng</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>RICE</th></tr>
+      <tr><td>Chẩn đoán điểm yếu theo chủ đề Python</td><td>260</td><td>3</td><td>80%</td><td>1.5</td><td>416</td></tr>
+      <tr><td>Sinh bài giảng và giải thích theo lỗ hổng</td><td>240</td><td>2</td><td>80%</td><td>1.0</td><td>384</td></tr>
+      <tr><td>Upload đề Python và bóc câu hỏi tự động</td><td>300</td><td>3</td><td>80%</td><td>2.0</td><td>360</td></tr>
+      <tr><td>Luyện tập thích nghi + kiểm tra mức độ nắm vững</td><td>220</td><td>3</td><td>80%</td><td>2.5</td><td>211.2</td></tr>
+      <tr><td>Dashboard admin quản lý user, token và chi phí AI</td><td>20</td><td>2</td><td>50%</td><td>1.5</td><td>13.3</td></tr>
+    </table>
+    <h3>Value - Effort</h3>
+    <table>
+      <tr><th>Nhóm</th><th>Tính năng</th><th>Lý do</th></tr>
+      <tr><td>Quick Win</td><td>Chẩn đoán điểm yếu; sinh bài giảng và giải thích</td><td>Giá trị cao, effort vừa phải, trực tiếp tạo khác biệt so với chatbot thường.</td></tr>
+      <tr><td>Strategic Bet</td><td>Upload đề; luyện tập thích nghi</td><td>Lõi sản phẩm và lợi thế dài hạn, nhưng cần làm ổn định.</td></tr>
+      <tr><td>Later</td><td>Dashboard admin; mở rộng đa môn</td><td>Có giá trị vận hành và mở rộng, nhưng chưa phải ưu tiên số 1 của MVP.</td></tr>
+    </table>
+  </section>
+
+  <section class="page">
+    <h2>4. Roadmap Now / Next / Later + OKRs</h2>
+    <table>
+      <tr><th>Giai đoạn</th><th>Trọng tâm</th><th>Output chính</th></tr>
+      <tr><td>Now</td><td>Chứng minh lõi sản phẩm cho trắc nghiệm Python</td><td>Upload đề, bóc câu hỏi, gắn chủ đề, chẩn đoán điểm yếu, sinh bài học.</td></tr>
+      <tr><td>Next</td><td>Làm hệ thống học sâu hơn và đáng tin hơn</td><td>Luyện tập thích nghi, mastery gate, golden dataset, accuracy chính thức.</td></tr>
+      <tr><td>Later</td><td>Mở rộng vận hành và quy mô</td><td>Đa môn, admin dashboard, quản lý token / chi phí, dashboard giảng viên.</td></tr>
+    </table>
+    <h3>Objective cho cột Now</h3>
+    <div class="callout">
+      Giúp sinh viên biến đề Python thật thành lộ trình ôn tập cá nhân hóa, biết rõ phần kiến thức còn yếu và luyện tập đúng trọng tâm.
+    </div>
+    <h3>Key Results</h3>
+    <table>
+      <tr><th>KR</th><th>Nội dung</th></tr>
+      <tr><td>KR1</td><td>Ít nhất 70% người dùng mới hoàn thành luồng học đầu tiên: tải đề Python -> xem câu hỏi đã bóc -> làm bài chẩn đoán -> xem lỗ hổng kiến thức.</td></tr>
+      <tr><td>KR2</td><td>Ít nhất 60% người học cải thiện điểm trong bài kiểm tra đầu ra so với bài chẩn đoán ban đầu.</td></tr>
+      <tr><td>KR3</td><td>Đạt ít nhất 80% phản hồi tích cực sau phiên học đầu tiên về mức độ dễ hiểu của lộ trình học, bài giảng và giải thích.</td></tr>
+    </table>
+  </section>
+
+  <section class="page">
+    <h2>5. Dependency Map + Critical Path</h2>
+    <table>
+      <tr><th>Dependency</th><th>Worst-case</th><th>Plan B</th><th>Cost</th></tr>
+      <tr><td>OpenAI API / mô hình AI</td><td>Không bóc được câu hỏi hoặc không sinh được bài luyện do lỗi, timeout hoặc quá hạn mức.</td><td>Cache, quota, fallback model, thông báo lỗi rõ ràng và cho thử lại.</td><td>5-7 ngày</td></tr>
+      <tr><td>Chất lượng file đề đầu vào</td><td>Bóc thiếu câu, mất đáp án / lựa chọn hoặc tạo dữ liệu không đủ tin cậy.</td><td>File quality check, review flow, validate trước khi luyện.</td><td>3-5 ngày</td></tr>
+      <tr><td>Dữ liệu đánh giá / golden dataset</td><td>Không chứng minh được accuracy đủ tin cậy.</td><td>Dùng 4 đề Python thật, 120 câu; review 105 câu đủ điều kiện; loại hoặc sửa 15 câu lỗi.</td><td>1-2 ngày</td></tr>
+    </table>
+    <h3>Critical Path</h3>
+    <ol>
+      <li>Tải đề và parse tài liệu.</li>
+      <li>Bóc câu hỏi trắc nghiệm từ đề thật.</li>
+      <li>Xác định đáp án và gắn chủ đề kiến thức Python.</li>
+      <li>Cho người dùng review / chỉnh sửa câu hỏi trước khi luyện tập.</li>
+      <li>Làm bài chẩn đoán để phát hiện điểm yếu.</li>
+      <li>Sinh bài giảng, giải thích và câu luyện theo lỗ hổng.</li>
+      <li>Kiểm tra mức độ nắm vững và bài kiểm tra đầu ra.</li>
+      <li>Đo evaluation metrics, guardrails, cost và golden dataset.</li>
+    </ol>
+    <div class="callout">
+      Critical path: Tải đề và parse tài liệu -> Bóc câu hỏi -> Xác định đáp án và gắn chủ đề -> Chẩn đoán điểm yếu -> Sinh bài học / câu luyện -> Kiểm tra mức độ nắm vững -> Đo đánh giá.
+    </div>
+    <p>Đây là chuỗi dài nhất và quan trọng nhất. Nếu một bước trong chuỗi này lỗi, người học sẽ không đi được từ đề Python thật đến lộ trình luyện tập cá nhân hóa.</p>
+  </section>
+</body>
+</html>
